@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 
 const plexSans = IBM_Plex_Sans({
@@ -27,7 +28,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable} bg-background antialiased`}>
-      <body className="min-h-dvh font-sans text-foreground">{children}</body>
+      <body className="min-h-dvh font-sans text-foreground">
+        {children}
+        <SpeedInsights />
+      </body>
     </html>
   )
 }
