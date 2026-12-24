@@ -94,6 +94,16 @@ Rules:
   })
 
   return createUIMessageStreamResponse({
-    stream: toUIMessageStream({ stream: result.stream }),
+    stream: toUIMessageStream({ stream: result.stream, onError: describeChatError }),
   })
+}
+
+function describeChatError(error: unknown): string {
+  const message = error instanceof Error ? error.message : ''
+  if (message.includes('credit card') || message.includes('customer_verification_required')) {
+    return 'The AI Gateway needs a credit card on the Vercel team before it can run. Add one in the Vercel dashboard (AI Gateway tab), then try again.'
+  }
+  const status = (error as { statusCode?: number } | null)?.statusCode
+  if (status === 429) return 'The AI service is busy right now. Please try again in a moment.'
+  return 'The AI assistant is unavailable right now. Please try again.'
 }

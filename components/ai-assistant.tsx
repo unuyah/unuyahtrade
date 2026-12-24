@@ -129,7 +129,7 @@ export function AiAssistant({ symbol, range }: Props) {
         )}
         {error && (
           <p role="alert" className="text-sm text-down">
-            Something went wrong. Please try again.
+            {error.message || 'Something went wrong. Please try again.'}
           </p>
         )}
       </div>
